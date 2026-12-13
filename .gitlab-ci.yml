@@ -1,21 +1,20 @@
-stages:
+ stages:
   - test
   - build
 
-test-app:
-  stage: test
-  image: python:3.13-slim
-  script:
-    - python -m py_compile flask-app.py
-    - pip install -r requirements.txt
+ test-app:
+   stage: test
+   image: python:3.13-slim
+   script:
+     - python -m py_compile flask-app.py
+     - pip install -r requirements.txt
 
-build-image:
-  stage: build
-  image: docker:27
-  services:
-    - docker:27-dind
-  script:
-    - docker build -t flask-app:ci .
-  only:
-    - main
-
+ build-image:
+   stage: build
+   image: docker:27
+   services:
+     - docker:27-dind
+   script:
+     - docker build -t flask-app:ci .
+   only:
+     - main
